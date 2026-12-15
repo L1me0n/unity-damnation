@@ -7,6 +7,7 @@ public class TapOrchestrator : MonoBehaviour
 
     public event Action CheckUITap;
     public event Action<Vector2> CheckNodeTap;
+    public event Action<Vector2> CheckWarriorTap;
 
     private void OnEnable()
     {
@@ -22,7 +23,7 @@ public class TapOrchestrator : MonoBehaviour
     {
         if (mobileInputReader == null)
         {
-            mobileInputReader = FindObjectOfType<MobileInputReader>();
+            mobileInputReader = FindAnyObjectByType<MobileInputReader>();
         }
     }
 
@@ -37,5 +38,7 @@ public class TapOrchestrator : MonoBehaviour
         }
         
         CheckNodeTap?.Invoke(touchPosition);
+
+        CheckWarriorTap?.Invoke(touchPosition);
     }
 }

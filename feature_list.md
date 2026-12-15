@@ -680,3 +680,67 @@ Hot drops and contested movement now finish through the encounter queue, after w
 Phase 11 Verdict:
 
 **Locked.** ✅ - 11.17.26
+
+---
+
+### Phase 12 Recap: Player Battles, Turn Order, Sword, and Hammer
+
+Goal:
+
+Play encounters involving the player on a separate battlefield, with individual warrior turns and working Sword and Hammer attacks.
+
+Scripts Created / Edited:
+
+- EncountersManager.cs
+- BattleManager.cs
+- WarriorManager.cs
+- WarriorInteraction.cs
+- AIWarrior.cs
+- Sword.cs
+- Hammer.cs
+- AttackMode.cs
+- AttackState.cs
+- CombatDirections.cs
+- HitType.cs
+- OrderRoulette.cs
+- OrderCard.cs
+- BattleHUD.cs
+- HitEffect.cs
+- MobileCameraController2D.cs
+- TapOrchestrator.cs
+- HUDManager.cs
+- MatchManager.cs
+- UnitManager.cs
+- UnitCard.cs
+- BuildingNodePreview.cs
+- DeploymentPositions.cs
+
+Implemented:
+
+- An encounter involving the player pauses board resolution and opens a separate Battle. AI-only encounters continue to receive temporary random winners.
+- Battle creates one Warrior for each participating unit, carrying over its identity, nation, name, current Resistance, Strength, Agility, and armor. The camera moves between the battlefield overview and a selected target, then returns to the board when Battle ends.
+- Agility determines each warrior’s first and later activation times. The earliest living warrior acts next, with equal times chosen uniformly through the match’s seeded random sequence.
+- The horizontal roulette displays previous, current, and upcoming warriors. It updates as turns pass and removes eliminated warriors from the visible order.
+- On a player activation, Sword and Hammer allow enemy-warrior selection, direction choices, and cancellation. AI warriors currently choose weapons, targets, attack directions, and defenses at random; the player receives direction controls when defending.
+- Sword applies the established miss, normal-hit, and critical-hit outcomes. A critical deals 1.2× normal damage and can continue the exchange on the same target, up to three hits in one activation.
+- Hammer attacks and defenses use Left, Center, and Right. Matching choices hit for 0.4× normal Strength-scaled Sword damage; the target’s existing armor reduces that hit before one armor pip breaks. Armor cannot fall below zero.
+- Player and AI attacks use the same damage calculation: Sword raw damage is `7 + 0.7 × Strength`, with each remaining armor pip reducing weapon-hit damage by 16%.
+- Results show damage, misses, critical hits, defender directions, and armor changes. Brief flashes and the Sword critical counter make exchanges visible before the roulette advances.
+- At Battle’s end, remaining Resistance and armor return to the corresponding board units, eliminated units are removed, and the encounter sequence continues.
+- Sword, Hammer, and player defense interactions were checked in Unity.
+
+Important Technical Note:
+
+Battle uses Unity’s random source initialized from the match seed. Repeating its random outcomes requires the same seed and sequence of choices and random-consuming events. Warriors are temporary Battle objects; their corresponding units retain the board state after results are applied.
+
+Scope Note:
+
+This lock covers the playable Sword-and-Hammer Battle. AI-only encounters still use temporary random winners, and AI choices inside player Battles are random. Flail, Bow, Bleeding, retreat, timed decisions, Battle summaries, full combat AI, and the remaining full-design Battle requirements are still open.
+
+Result:
+
+Player-involved encounters can now play through individual warrior turns and melee exchanges before returning their results to the board sequence.
+
+Phase 12 Verdict:
+
+**Locked.** ✅ - 12.15.26

@@ -58,12 +58,12 @@ public class BuildingNodePreview : MonoBehaviour
 
         if (matchManager == null)
         {
-            matchManager = FindObjectOfType<MatchManager>();
+            matchManager = FindAnyObjectByType<MatchManager>();
         }
 
         if (encountersManager == null)
         {
-            encountersManager = FindObjectOfType<EncountersManager>();
+            encountersManager = FindAnyObjectByType<EncountersManager>();
         }
 
         childSpriteRenderer = childTransform.GetComponent<SpriteRenderer>();
@@ -249,24 +249,23 @@ public class BuildingNodePreview : MonoBehaviour
         switch (teamID)
         {
             case 0:
-                unitHead.color = Color.green;
-                unitBody.color = Color.green;
+                unitHead.color = matchManager.Team0;
+                unitBody.color = matchManager.Team0;
                 break;
+            
             case 1:
-                unitHead.color = Color.blue;
-                unitBody.color = Color.blue;
+                unitHead.color = matchManager.Team1;
+                unitBody.color = matchManager.Team1;
                 break;
+
             case 2:
-                unitHead.color = Color.red;
-                unitBody.color = Color.red;
+                unitHead.color = matchManager.Team2;
+                unitBody.color = matchManager.Team2;
                 break;
+
             case 3:
-                unitHead.color = Color.yellow;
-                unitBody.color = Color.yellow;
-                break;
-            default:
-                unitHead.color = Color.white;
-                unitBody.color = Color.white;
+                unitHead.color = matchManager.Team3;
+                unitBody.color = matchManager.Team3;
                 break;
         }
     }

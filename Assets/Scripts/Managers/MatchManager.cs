@@ -18,6 +18,10 @@ public class MatchManager : MonoBehaviour
     [SerializeField] private int maxTeams = 4;
     [SerializeField] private List<UnitManager> allUnits = new List<UnitManager>();
     [SerializeField] private List<int> aliveUnits = new List<int>(new int[4]);
+    [SerializeField] Color team0 = Color.blue;
+    [SerializeField] Color team1 = Color.yellow;
+    [SerializeField] Color team2 = Color.purple;
+    [SerializeField] Color team3 = Color.orange;
 
     [Header("Teams")]
     [SerializeField] private List<AITeam> aiTeams = new List<AITeam>();
@@ -52,6 +56,11 @@ public class MatchManager : MonoBehaviour
     public IReadOnlyList<UnitManager> AllUnits => allUnits;
     public IReadOnlyList<AITeam> AITeams => aiTeams;
     public IReadOnlyList<BuildingNode> DeploymentPositions => deploymentPositions;
+
+    public Color Team0 => team0;
+    public Color Team1 => team1;
+    public Color Team2 => team2;
+    public Color Team3 => team3;
 
     public event Action<int> OnPlayerPointsChanged;
 

@@ -35,9 +35,12 @@ public class EncountersManager : MonoBehaviour
     [Header("References")]
     [SerializeField] private TurnOrchestrator turnOrchestrator;
     [SerializeField] private MatchManager matchManager;
+    [SerializeField] private BattleManager battleManager;
 
     Queue<Encounter> encounters = new Queue<Encounter>();
     Dictionary<BuildingNode, Encounter> encounterNodes = new Dictionary<BuildingNode, Encounter>();
+
+    private int currentTurn;
 
     public bool IsQueueEmpty => encounters.Count == 0;
 
@@ -47,12 +50,17 @@ public class EncountersManager : MonoBehaviour
     {
         if (turnOrchestrator == null)
         {
-            turnOrchestrator = FindObjectOfType<TurnOrchestrator>();
+            turnOrchestrator = FindAnyObjectByType<TurnOrchestrator>();
         }
 
         if (matchManager == null)
         {
-            matchManager = FindObjectOfType<MatchManager>();
+            matchManager = FindAnyObjectByType<MatchManager>();
+        }
+
+        if (battleManager == null)
+        {
+            battleManager = FindAnyObjectByType<BattleManager>();
         }
     }
 
@@ -78,46 +86,60 @@ public class EncountersManager : MonoBehaviour
         }
     }
 
-    // TODO 
-    // Dequeue encounters and either rapidly resolve ai to ai encounters
-    // Or set up player to ai encounter scene
-    // Make an event of EncountersResolved, when the queue is emptied. 
-    // This will allow Turn Orchestrator to move further the turn resolution
-    // Or end the turn after hot drops resolved 
     public void ResolveEncounters(int turn)
     {
-        while (encounters.Count > 0)
+        currentTurn = turn;
+
+        if (encounters.Count <= 0)
         {
-            Encounter currentEncounter = encounters.Dequeue();
-            encounterNodes.Remove(currentEncounter.node);
-            /* if (!currentEncounter.teams.ContainsKey(0))
-            { */
-                List<int> teamIds = new List<int>();
-                foreach (int id in currentEncounter.teams.Keys)
-                {
-                    teamIds.Add(id);
-                }
-
-                int roll = Random.Range(0, teamIds.Count);
-
-                int winnerTeam = teamIds[roll];
-
-                List<int> loserTeams = new List<int>();
-
-                foreach (int team in teamIds)
-                {
-                    if (team == winnerTeam)
-                    {
-                        continue;
-                    }
-
-                    loserTeams.Add(team);
-                }
-
-                matchManager.MoveWinner(currentEncounter.node, winnerTeam, loserTeams);
-            /* } */
+            OnEncountersResolved?.Invoke(turn);
+            return;
         }
 
-        OnEncountersResolved?.Invoke(turn);
+        NextEncounter();
+    }
+
+    public void NextEncounter()
+    {
+        if (encounters.Count <= 0)
+        {
+            OnEncountersResolved?.Invoke(currentTurn);
+            return;
+        }
+
+        Encounter currentEncounter = encounters.Dequeue();
+        encounterNodes.Remove(currentEncounter.node);
+        if (!currentEncounter.teams.ContainsKey(0))
+        {
+            List<int> teamIds = new List<int>();
+            foreach (int id in currentEncounter.teams.Keys)
+            {
+                teamIds.Add(id);
+            }
+
+            int roll = Random.Range(0, teamIds.Count);
+
+            int winnerTeam = teamIds[roll];
+
+            List<int> loserTeams = new List<int>();
+
+            foreach (int team in teamIds)
+            {
+                if (team == winnerTeam)
+                {
+                    continue;
+                }
+
+                loserTeams.Add(team);
+            }
+
+            matchManager.MoveWinner(currentEncounter.node, winnerTeam, loserTeams);
+
+            NextEncounter();
+        }
+        else
+        {
+            battleManager.EnterBattle(currentEncounter.teams, currentTurn);
+        }
     }
 }

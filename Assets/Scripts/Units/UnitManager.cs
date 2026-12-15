@@ -23,8 +23,8 @@ public class UnitManager : MonoBehaviour
     [SerializeField] private BuildingNode targetNode;
 
     [Header("Unit Resistance")]
-    [SerializeField] private int maxResistance = 10;
-    [SerializeField] private int currentResistance;
+    [SerializeField] private float maxResistance = 10;
+    [SerializeField] private float currentResistance;
 
     [Header("Unit Strength")]
     [SerializeField] private int maxStrength;
@@ -38,6 +38,10 @@ public class UnitManager : MonoBehaviour
     [SerializeField] private int maxIntelligence;
     [SerializeField] private int currentIntelligence;
 
+    [Header("Unit Armor")]
+    [SerializeField] private int maxArmor = 4;
+    [SerializeField] private int currentArmor;
+
     private AITeam aiTeam;
 
     public string UnitName => unitName;
@@ -48,8 +52,8 @@ public class UnitManager : MonoBehaviour
     public GameObject Obj => me;
     public AITeam AiTeam => aiTeam;
 
-    public int MaxResistance => maxResistance;
-    public int CurrentResistance => currentResistance;
+    public float MaxResistance => maxResistance;
+    public float CurrentResistance => currentResistance;
 
     public int MaxStrength => maxStrength;
     public int CurrentStrength => currentStrength;
@@ -59,6 +63,9 @@ public class UnitManager : MonoBehaviour
 
     public int MaxIntelligence => maxIntelligence;
     public int CurrentIntelligence => currentIntelligence;
+
+    public int MaxArmor => maxArmor;
+    public int CurrentArmor => currentArmor;
 
     public event Action<UnitManager> OnDeath;
 
@@ -103,25 +110,29 @@ public class UnitManager : MonoBehaviour
         currentStrength = maxStrength;
         currentAgility = maxAgility;
         currentIntelligence = maxIntelligence;
+        currentArmor = maxArmor;
 
         isAlive = true;
     }
 
-    public void SetCurrentResistance(int amount)
+    public void SetCurrentResistance(float resistance)
     {
-        currentResistance = Mathf.Clamp(currentResistance + amount, 0, maxResistance);
+        currentResistance = resistance;
         if (currentResistance <= 0)
         {
             Die();
         }
     } 
         
-    public void SetCurrentStrength(int amount) => 
-        currentStrength = Mathf.Clamp(currentStrength + amount, 0, maxStrength);
-    public void SetCurrentAgility(int amount) => 
-        currentAgility = Mathf.Clamp(currentAgility + amount, 0, maxAgility);
-    public void SetCurrentIntelligence(int amount) => 
-        currentIntelligence = Mathf.Clamp(currentIntelligence + amount, 0, maxIntelligence);
+    public void SetCurrentStrength(int strength) => 
+        currentStrength = strength;
+    public void SetCurrentAgility(int agility) => 
+        currentAgility = agility;
+    public void SetCurrentIntelligence(int intelligence) => 
+        currentIntelligence = intelligence;
+
+    public void SetCurrentArmor(int armor) => 
+        currentArmor = armor;
 
     public void SetObject(GameObject obj)
     {
@@ -273,7 +284,7 @@ public class UnitManager : MonoBehaviour
         if (!nodeSafety.IsSafe)
         {
             Debug.Log($"taking {zoneManager.ZoneDamage} damage from team {teamID}");
-            SetCurrentResistance(-zoneManager.ZoneDamage);
+            SetCurrentResistance(currentResistance-zoneManager.ZoneDamage);
         }
     }
 

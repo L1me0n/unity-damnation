@@ -12,6 +12,7 @@ public class UnitCard : MonoBehaviour
     [SerializeField] private TextMeshProUGUI unitStatsText;
     [SerializeField] private Image imageBackground;
     [SerializeField] private Button myButton;
+    [SerializeField] private MatchManager matchManager;
 
     private bool isSelected = false;
     private UnitManager myUnit;
@@ -23,6 +24,11 @@ public class UnitCard : MonoBehaviour
 
     private void Awake()
     {
+        if (matchManager == null)
+        {
+            matchManager = FindAnyObjectByType<MatchManager>();
+        }
+
         if (unitNameText == null)
         {
             Debug.LogWarning("Unit Name Text reference is missing!");
@@ -66,25 +72,25 @@ public class UnitCard : MonoBehaviour
             case 0:
                 for (int i = 0; i < unitIconImages.Count; i++)
                 {
-                    unitIconImages[i].color = Color.green;
+                    unitIconImages[i].color = matchManager.Team0;
                 }
                 break;
             case 1:
                 for (int i = 0; i < unitIconImages.Count; i++)
                 {
-                    unitIconImages[i].color = Color.blue;
+                    unitIconImages[i].color = matchManager.Team1;
                 }
                 break;
             case 2:
                 for (int i = 0; i < unitIconImages.Count; i++)
                 {
-                    unitIconImages[i].color = Color.red;
+                    unitIconImages[i].color = matchManager.Team2;
                 }
                 break;
             case 3:
                 for (int i = 0; i < unitIconImages.Count; i++)
                 {
-                    unitIconImages[i].color = Color.yellow;
+                    unitIconImages[i].color = matchManager.Team3;
                 }
                 break;
             default:

@@ -1,7 +1,7 @@
 # Damnation — Development Phases Hand 3
 
 > **Coverage:** Phases 11–15  
-> **Status:** FULL-DESIGN DRAFT FOR REVIEW; Phase 11 prototype locked; V1 combat minimum pending  
+> **Status:** FULL-DESIGN DRAFT FOR REVIEW; Phase 11 and Phase 12 playable checkpoints locked; V1 combat minimum pending  
 > **Focus:** Encounter gate, combat rules, and a controlled player Battle prototype  
 > **Platform direction:** Mobile, Android-first, landscape  
 > **Engine direction:** Unity 2D
@@ -10,7 +10,7 @@ This file proposes the third five-phase full-design production hand for Damnatio
 
 The current game design defines intended rules. Where an older phase document or temporary prototype behavior disagrees, follow the current game design and record the implementation change. In particular, the **sole highest final match score** wins the year; a highest-score tie has no winner. First survival finish alone does not determine the yearly winner.
 
-The full-design Hand 3 encounter path still awaits combat results. Controlled opponents follow explicit scenario scripts, not combat AI. The current board prototype uses temporary random encounter outcomes to keep turns playable while combat is built. Hand 4 adds fair combat AI, fast AI-only simulation, and live encounter integration. The full Hand 5 player-facing Intelligence and Notes work is after V1; only necessary fair-knowledge backend is part of V1. Minimal multi-year progression and persistence are later **V1** milestones; Possession remains post-V1 inspiration.
+The Phase 12 checkpoint now plays player-involved encounters in a separate Battle with random Sword and Hammer choices for AI warriors. AI-only encounters still receive temporary random winners. The full-design encounter-step system and neutral combat resolution remain unfinished; Hand 4 adds state-aware combat AI and fast AI-only simulation. The full Hand 5 player-facing Intelligence and Notes work is after V1; only necessary fair-knowledge backend is part of V1. Minimal multi-year progression and persistence are later **V1** milestones; Possession remains post-V1 inspiration.
 
 ### V1 delivery mapping
 
@@ -30,6 +30,16 @@ Contested hot drops and simultaneous movement destinations form encounters by bu
 Every encounter registered for the turn finishes before movement, ownership, and final scoring, even if an earlier encounter eliminates the player. The results of all committed encounters therefore contribute to the same turn's final state. This temporary ordering differs from the full-combat terminal Battle rule; live Battles and retreat chains need their own sequencing decision during integration.
 
 The full Phase 11 encounter pause, step state, player encounter selection, and removal of random outcomes remain open under the exit conditions below.
+
+### Phase 12 lock — Playable melee Battle checkpoint
+
+Player-involved encounters leave the board view and pause the encounter sequence while a separate Battle runs. A Warrior is spawned for each participating unit, retaining its identity, nation, name, current Resistance, Strength, Agility, and armor. The player nation is placed at the bottom; enemy nations occupy the remaining positions. The camera returns to the board after one nation remains, current Resistance and armor are applied to the corresponding units, eliminated units are removed, and the pending encounter queue continues. AI-only encounters still take the Phase 11 temporary random-winner path.
+
+Agility supplies each warrior's first activation time and recurring interval through `1 / (1 + 0.15 × current Agility)`. The queue repeatedly schedules the earliest living warrior; warriors tied at the earliest time are selected uniformly through the match-seeded random source. The horizontal roulette shows previous, current, and upcoming activation cards and removes eliminated warriors from the visible order. Player attacks offer Sword or Hammer, enemy-warrior targeting, direction choices, and cancellation. AI warriors select a weapon, living enemy target, attack direction, and defense at random; player defenders receive the relevant direction choices. AI-on-AI exchanges within a player Battle remain visible until one nation survives.
+
+Sword uses the decided direction outcomes, a 1.2× critical hit, and at most three hits in one activation. Hammer compares Left, Center, and Right; a match deals 0.4× normal Strength-scaled Sword raw damage and removes one armor pip after the hit's pre-break armor reduction. Both weapons use `7 + 0.7 × Strength` as the Sword raw-damage basis and 16% reduction per remaining armor pip. Hit feedback shows misses, damage, Sword criticals, and Hammer armor changes. Player Sword, Hammer, and defense interactions were checked in Unity.
+
+This checkpoint shares numeric damage calculations but still resolves attack choices, hit effects, armor changes, and Sword chains in the weapon and AI scripts. It has no complete action or elimination history, standalone battle replay, first-activation record for retreat, or nation-before-warrior target choice. Attack and defense timers, Battle summaries, Flail, Bow, Bleeding, retreat, and full combat AI remain open. The full Phase 12 exit conditions below are not marked complete by this checkpoint.
 
 ## Shared Hand 3 Rules
 

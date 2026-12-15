@@ -1,8 +1,8 @@
 # Damnation — Game Design
 
-> **Design authority:** This document is the single source of truth for Damnation's intended game rules as of 2026-11-16.  
+> **Design authority:** This document is the single source of truth for Damnation's intended game rules as of 2026-12-15.  
 > **Platform:** Android-first, landscape, Unity 2D.  
-> **Current development state:** Hand 1 (Phases 1–5) is locked. Hand 2 Phases 6–9 are locked at their documented prototype boundaries, and the Hand 2 V1 whole-squad movement checkpoint has been tested. Phase 10 is deferred until after V1. Hands 3 and 4 are draft full-design combat plans whose V1 minimum still needs a combat-scope decision. Hand 5 is a draft post-V1 plan for player-facing intelligence and Notes; fair AI knowledge remains necessary in V1.  
+> **Current development state:** Hand 1 (Phases 1–5) is locked. Hand 2 Phases 6–9 are locked at their documented prototype boundaries, and the Hand 2 V1 whole-squad movement checkpoint has been tested. Phase 10 is deferred until after V1. Hand 3 has locked Phase 11 and Phase 12 playable checkpoints; its full-design combat plan and Hand 4 remain drafts whose V1 minimum still needs a combat-scope decision. Hand 5 is a draft post-V1 plan for player-facing intelligence and Notes; fair AI knowledge remains necessary in V1.  
 > **Status vocabulary:** **Decided** is a game rule; **Implemented** describes the current prototype; **Planned** is an agreed direction awaiting implementation; **Open** requires a design decision or balance pass.
 
 ## 1. How to use this document
@@ -159,7 +159,7 @@ Scouting resolves first at the start of each playable board turn, after any prio
 
 Remaining on the same building for consecutive board turns can restore Resistance or repair armor, including on an unsafe building. The first idle turn gives no recovery; healing or armor repair begins on the **second consecutive stationary turn** and continues on later eligible stationary turns. Moving, retreating, or fighting resets that unit's rest progress. Healing is the default priority; if Resistance is full, armor repair is selected automatically. The player can choose armor repair instead. Each eligible healing turn restores **20% of that unit's maximum Resistance**, capped at its maximum; each eligible armor-repair turn restores one quarter-pip. Zone damage resolves before recovery on the same board turn. A lethal zone tick eliminates the unit before it can heal or repair. Remaining stationary costs the opportunity to claim new buildings and improve position; it is not restricted to safe nodes.
 
-## 7. Encounters and weapons — Designed, not yet implemented
+## 7. Encounters and weapons — Full rules designed; Sword and Hammer prototype implemented
 
 Different nations sharing a building after movement or a hot drop enter an encounter. Two-, three-, and four-nation encounters are possible. The board waits for every pending encounter step to resolve before advancing its normal turn. A player-involved encounter opens the full Battle screen; an AI-only encounter uses the same combat rules and AI choices on both sides, simulated quickly out of view. AI-only encounters at the current step resolve as soon as the board pauses for that step. Their results remain hidden unless a subsequent event legitimately involves or reveals the player's units. When the player leaves an unfinished multi-nation Battle, show its current-state summary; after that summary closes, the remaining AI nations finish the encounter automatically out of view.
 
@@ -230,14 +230,15 @@ The older backlog and short README describe account XP and levels as the primary
 
 ## 11. Player experience and presentation
 
-### Current prototype — Implemented through Phase 11
+### Current prototype — Implemented through the Phase 12 checkpoint
 
 - A generated 8×8 board with mobile tap, pan, zoom, and bounded camera movement.
 - Two disabled deployment lines, player drop confirmation, six player units, a central registry, and three initialized AI rosters.
 - Player command and decision menus with adjacent legal highlights, ghost previews, cancellation, and turn confirmation. Phase 3 originally allowed per-unit selection; the V1 adaptation orders and cancels the surviving player group together.
 - A five-stage shrinking-zone backend with warning borders, danger nodes, damage, stage HUD, and blocking transition messages.
-- Independent legal AI deployment, shared-drop encounter registration, and temporary random encounter results. The player sees colored count badges for all enemy deployment buildings, with multiple badges on shared buildings. Badges hide on the next turn or when the player wins on that building.
-- Phase 11 groups hot drops and simultaneous movement clashes into per-building encounters, resolves the queue with temporary random winners before committing survivors, and resumes the ordered board sequence. Player deployment and movement previews are removed on placement; AI initial placement clears its target. The random winner is not a combat rule.
+- Independent legal AI deployment and shared-drop encounter registration. The player sees colored count badges for enemy deployment buildings, with multiple badges on shared buildings. Badges hide on the next turn or when the player wins on that building.
+- Phase 11 groups hot drops and simultaneous movement clashes into per-building encounters before committing survivors and resuming the board sequence. Phase 12 plays player-involved encounters in Battle; AI-only encounters still use a temporary random winner. Player deployment and movement previews are removed on placement; AI initial placement clears its target. The random winner is not a combat rule.
+- Each player Battle spawns individual warriors with team colors, names, health bars, current combat stats, and a continuous Agility-based activation roulette. The player can attack with Sword or Hammer and choose a defense against AI attacks. AI warriors currently choose weapons, targets, directions, and defenses at random. Hits, misses, criticals, damage, and armor changes receive text and visual feedback; survivors' Resistance and armor carry back to their board units.
 - AI-specific historical deployment sightings and own-territory tracking, with observation structures prepared for intelligence and encounter information. AI units receive node-safety-based zone damage. Whole-squad AI movement now samples weighted hold or adjacent moves from zone safety, its own territory, and its latest unsuperseded enemy observations. Team separation remains for Phase 10.
 - An inspector-set match seed initializes Unity's random source before deployment and is logged. Movement diagnostics log each candidate's component scores and final weight, the random roll, and the selected building.
 - Persistent building ownership, current territory counts, an ownership flag toggle, elimination placements, survival bonuses, final-score calculation, and a basic winner/tie message.
@@ -267,6 +268,14 @@ The shared-move, cancellation and hold, cancellation and reissue, duplicate-star
 Contested hot drops and normal-turn destinations register participants by building. The temporary seeded random resolver drains the encounters already registered for the turn, even if the player is eliminated in an earlier one. Losing squads are removed, then survivors move once into authoritative occupancy; ownership, territory points, HUD, and final scoring follow the completed encounter results. A player-won hot drop removes the deployment badge for that building; badges for AI-only shared drops continue to show historical drop positions rather than their hidden outcomes. The player group's deployment and movement previews are cleared when placement resolves, and initial AI placement does not repeat or retain its target.
 
 Encounters, movement, and hot drops were checked in Unity. This lock covers board resolution through the temporary random resolver. The full Phase 11 pause, encounter-step state, player notification and selection, removal of random outcomes, real Battle results, and retreat chaining remain open under the Hand 3 plan. The live-combat terminal ordering must be settled when those systems are integrated.
+
+### Phase 12 lock — Playable melee Battle checkpoint
+
+An encounter involving the player now pauses the board sequence, switches to a separate Battle view, and creates one temporary Warrior per participating unit. The camera focuses on selected targets and returns to the board when only one nation remains. The roulette schedules living warriors by recurring Agility intervals, resolves equal activation times through the match-seeded random sequence, and removes eliminated warriors from upcoming cards. The Battle's remaining Resistance and armor are written back to the authoritative units before the next encounter or normal board sequence continues.
+
+Sword and Hammer use the direction outcomes and damage rules in Section 7. Both player and AI attacks use the same numeric damage calculation. Player attacks allow target and direction selection and cancellation; AI actions and defenses currently use random choices, with player defense controls for either weapon. Result text, damage, defender direction, armor-pip feedback, brief flashes, and the critical-hit counter make exchanges visible. Sword, Hammer, and defense interactions were checked in Unity.
+
+This is a playable combat checkpoint, not the full Hand 3 Battle engine or the chosen V1 combat minimum. AI-only encounters still resolve through the temporary random winner. Within a player Battle, AI-on-AI exchanges remain visible even if the player is eliminated, until one nation survives. A dedicated battle replay and action trace, unified action resolution, participant-activation history, nation-before-warrior selection, decision timers, Battle summaries, Flail, Bow, Bleeding, retreat, and later combat AI remain open. The complete Phase 12 design and exit conditions in `phases_hand_3.md` stay in force.
 
 ### Player Battle screen — Full-design Hand 3 target; V1 clarity required
 

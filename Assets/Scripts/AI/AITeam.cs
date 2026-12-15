@@ -32,7 +32,7 @@ public class AITeam : MonoBehaviour
         public int teamId;
         public int nodeId;
         public int unitId;
-        public int resistanceSnapshot;
+        public float resistanceSnapshot;
         public int strengthSnapshot;
         public int intelligenceSnapshot;
         public int agilitySnapshot;

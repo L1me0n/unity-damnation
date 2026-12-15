@@ -13,12 +13,16 @@ public class HUDManager : MonoBehaviour
     
     [Header("ZoneHUD")]
     [SerializeField] private Image zoneFillBar;
+    [SerializeField] private Image fillBackground;
     [SerializeField] private TextMeshProUGUI zoneCounter;
     [SerializeField] private ZoneManager zoneManager;
     [SerializeField] private TextMeshProUGUI zoneStageText;
 
     [Header("StateHUD")]
     [SerializeField] private TextMeshProUGUI playerPointsText;
+
+    [Header("BattleHUD")]
+    [SerializeField] private GameObject battleHUD;
 
     private void OnEnable()
     {
@@ -38,17 +42,17 @@ public class HUDManager : MonoBehaviour
     {
         if (turnOrchestrator == null)
         {
-            turnOrchestrator = FindObjectOfType<TurnOrchestrator>();
+            turnOrchestrator = FindAnyObjectByType<TurnOrchestrator>();
         }
 
         if (matchManager == null)
         {
-            matchManager = FindObjectOfType<MatchManager>();
+            matchManager = FindAnyObjectByType<MatchManager>();
         }
 
         if (zoneManager == null)
         {
-            zoneManager = FindObjectOfType<ZoneManager>();
+            zoneManager = FindAnyObjectByType<ZoneManager>();
         }
 
         turnText.text = "Turn: 0";
@@ -58,6 +62,8 @@ public class HUDManager : MonoBehaviour
         turnButton.gameObject.SetActive(false);
 
         ownershipButton.gameObject.SetActive(false);
+
+        battleHUD.gameObject.SetActive(false);
 
         UpdateZoneHUD(0);
     }
@@ -91,5 +97,40 @@ public class HUDManager : MonoBehaviour
     private void UpdateStateHUD(int points)
     {
         playerPointsText.text = $"Points = {points}";
+    }
+
+    public void HideHUD()
+    {
+        turnButton.gameObject.SetActive(false);
+        turnText.gameObject.SetActive(false);
+        ownershipButton.gameObject.SetActive(false);
+        zoneFillBar.gameObject.SetActive(false);
+        fillBackground.gameObject.SetActive(false);
+        zoneCounter.gameObject.SetActive(false);
+        zoneStageText.gameObject.SetActive(false);
+        playerPointsText.gameObject.SetActive(false);
+    }
+
+    public void ShowHUD(int turn)
+    {
+        turnText.gameObject.SetActive(true);
+        zoneFillBar.gameObject.SetActive(true);
+        fillBackground.gameObject.SetActive(true);
+        zoneCounter.gameObject.SetActive(true);
+        zoneStageText.gameObject.SetActive(true);
+        playerPointsText.gameObject.SetActive(true);
+
+        UpdateTurnHUD(turn);
+        UpdateZoneHUD(turn);
+    }
+
+    public void ShowBattleHUD()
+    {
+        battleHUD.gameObject.SetActive(true);
+    }
+
+    public void HideBattleHUD()
+    {
+        battleHUD.gameObject.SetActive(false);
     }
 }

@@ -85,13 +85,13 @@ public class DeploymentPositions : MonoBehaviour
                         switch (i)
                         {
                             case 1:
-                                rightTextComponent.color = Color.blue;
+                                rightTextComponent.color = matchManager.Team1;
                                 break;
                             case 2:
-                                rightTextComponent.color = Color.red;
+                                rightTextComponent.color = matchManager.Team2;
                                 break;
-                            default:
-                                rightTextComponent.color = Color.yellow;
+                            case 3:
+                                rightTextComponent.color = matchManager.Team3;
                                 break;
                         }
                         isLeftUsed = false;
@@ -107,13 +107,13 @@ public class DeploymentPositions : MonoBehaviour
                         switch (i)
                         {
                             case 1:
-                                leftTextComponent.color = Color.blue;
+                                leftTextComponent.color = matchManager.Team1;
                                 break;
                             case 2:
-                                leftTextComponent.color = Color.red;
+                                leftTextComponent.color = matchManager.Team2;
                                 break;
-                            default:
-                                leftTextComponent.color = Color.yellow;
+                            case 3:
+                                leftTextComponent.color = matchManager.Team3;
                                 break;
                         }
                         isLeftUsed = true;
@@ -134,13 +134,13 @@ public class DeploymentPositions : MonoBehaviour
                 switch (i)
                 {
                     case 1:
-                        centerTextComponent.color = Color.blue;
+                        centerTextComponent.color = matchManager.Team1;
                         break;
                     case 2:
-                        centerTextComponent.color = Color.red;
+                        centerTextComponent.color = matchManager.Team2;
                         break;
-                    default:
-                        centerTextComponent.color = Color.yellow;
+                    case 3:
+                        centerTextComponent.color = matchManager.Team3;
                         break;
                 }
 
